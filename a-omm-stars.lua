@@ -85,7 +85,7 @@ function omm_clear_star_behaviors()
 end
 
 function omm_register_star_behavior(bhvId, name, nameCaps, condition)
-    sOmmStarBehaviors[bhvId] = { [-1] = name, [1] = nameCaps, condition_f = condition }
+    sOmmStarBehaviors[bhvId] = { [-1] = name, [1] = nameCaps, condition_f = (condition or function (bhvParams) return true end) }
 end
 
 function omm_get_star_name(courseNum, starNum, starBhvId, charCase)

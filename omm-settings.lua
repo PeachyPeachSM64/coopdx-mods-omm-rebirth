@@ -637,19 +637,21 @@ local function omm_settings_menu_update()
         djui_hud_set_font(FONT_NORMAL)
         local settings_x = (screen_w - 200) / 2
         local settings_y = (240 - settings_h) / 2
-        for i, opt in ipairs(sOmmSettingsCurrMenu) do
+        local settings_i = 0
+        for _, opt in ipairs(sOmmSettingsCurrMenu) do
             if not opt.visible_f or opt:visible_f() then
-                if (i - 1) >= top_index and (i - 1) < top_index + OMM_MENU_MAX_LINES then
-                    local j = i - top_index
+                if settings_i >= top_index and settings_i < top_index + OMM_MENU_MAX_LINES then
                     djui_hud_set_color(0x00, 0x00, 0x00, 0xFF)
-                    djui_hud_print_text(opt.name, settings_x + 1, settings_y + (j - 1) * offset_y + 1, 0.4)
+                    djui_hud_print_text(opt.name, settings_x + 1, settings_y + 1, 0.4)
                     if (is_host or not omm_settings_is_host_only(opt)) and gOmmSettingForceValues[opt.setting] == nil then
                         djui_hud_set_color(0xFF, 0xFF, 0x80, 0xFF)
                     else
                         djui_hud_set_color(0x80, 0x80, 0x80, 0xFF)
                     end
-                    djui_hud_print_text(opt.name, settings_x, settings_y + (j - 1) * offset_y, 0.4)
+                    djui_hud_print_text(opt.name, settings_x, settings_y, 0.4)
+                    settings_y = settings_y + offset_y
                 end
+                settings_i = settings_i + 1
             end
         end
 

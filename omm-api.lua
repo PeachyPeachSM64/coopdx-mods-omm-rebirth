@@ -23,6 +23,35 @@ local function omm_api_set(t, k, v)
     end
 end
 
+-- Backwards compatibility for old API
+local OMM_API_OLD_TO_NEW_HOOKS = {
+    omm_allow_cappy_object_interaction   = "omm_hook_on_allow_cappy_object_interaction",
+    omm_resolve_cappy_object_interaction = "omm_hook_on_process_cappy_object_interaction",
+    omm_allow_cappy_mario_interaction    = "omm_hook_on_allow_cappy_mario_interaction",
+    omm_resolve_cappy_mario_interaction  = "omm_hook_on_process_cappy_mario_interaction",
+}
+
+function omm_api_create_table(api)
+    local t = {}
+    local mt = {
+        __index = api,
+        __newindex = function(_, k, v)
+            local newHook = OMM_API_OLD_TO_NEW_HOOKS[k]
+            if newHook ~= nil then
+                if network_is_server() then
+                    djui_chat_message_create('\\#fc0\\WARNING: Setting OMM Rebirth API hook `' .. k .. '` is deprecated, call `' .. newHook .. '` instead')
+                end
+                _G.OmmApi[newHook](v)
+                return
+            end
+            error('Attempting to modify key `' .. k .. '` of read-only table')
+        end,
+        __metatable = false
+    }
+    setmetatable(t, mt)
+    return t
+end
+
 function omm_api_expose_to_global_env()
 
     -- Override rawget and rawset to make sure the API is accessible anywhere and truly read-only
