@@ -4,7 +4,7 @@ _G.OmmApi.omm_register_game("King Boo's Revenge 2", function () return is_mod_ac
 -- Game data --
 ---------------
 
-_G.OmmApi.omm_register_game_data(-1, 2, LEVEL_TOTWC, true, false, 0x800080, 250)
+_G.OmmApi.omm_register_game_data(-1, 2, LEVEL_TOTWC, true, false, 0x800080, 250, nil)
 
 -----------------
 -- Level stars --

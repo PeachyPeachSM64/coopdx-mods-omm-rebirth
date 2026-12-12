@@ -4,7 +4,7 @@ _G.OmmApi.omm_register_game("Super Mario 64: The Green Stars", function () retur
 -- Game data --
 ---------------
 
-_G.OmmApi.omm_register_game_data(-1, 2, LEVEL_PSS, true, true, 0x00FF00, 250)
+_G.OmmApi.omm_register_game_data(-1, 2, LEVEL_PSS, true, true, 0, 250, { 0, 1, 13, 3, 4, 2, 5, 14, 8, 9, 7, 11, 12, 6, 10, 15, 16 })
 
 -----------------
 -- Level stars --

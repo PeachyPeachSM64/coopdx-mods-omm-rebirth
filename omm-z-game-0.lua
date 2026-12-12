@@ -4,7 +4,7 @@ _G.OmmApi.omm_register_game("Super Mario 64", function () return true end, funct
 -- Game data --
 ---------------
 
-_G.OmmApi.omm_register_game_data(-1, 2, LEVEL_PSS, true, true, 0xFFFF00, 500)
+_G.OmmApi.omm_register_game_data(-1, 2, LEVEL_PSS, true, true, 0, 500, { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 })
 
 -----------------
 -- Level stars --
@@ -18,27 +18,30 @@ _G.OmmApi.omm_register_game_data(-1, 2, LEVEL_PSS, true, true, 0xFFFF00, 500)
 -- Camera presets --
 --------------------
 
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_BITDW,            1, 0x1000, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_HIGH)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_BITFS,            1, 0x1000, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_HIGH)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_BITS,             1, 0x1000, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_HIGH)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_WF,               1, 0x0C00, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_MEDIUM)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_CCM,              1, 0x0C00, 0x8000, _G.OmmApi.OMM_CAMERA_DIST_MODE_MEDIUM)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_BBH,              1, 0x0C00, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_HIGH)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_SSL,              2, 0x0C00, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_MEDIUM)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_WDW,              1, 0x0C00, 0x2000, _G.OmmApi.OMM_CAMERA_DIST_MODE_MEDIUM)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_TTM,              1, 0x0C00, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_HIGH)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_RR,               1, 0x0C00, 0xE000, _G.OmmApi.OMM_CAMERA_DIST_MODE_HIGH)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_VCUTM,            1, 0x0C00, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_HIGH)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_CASTLE_COURTYARD, 1, 0x0C00, 0x8000, _G.OmmApi.OMM_CAMERA_DIST_MODE_MEDIUM)
-_G.OmmApi.omm_register_camera_init_preset(LEVEL_CASTLE_GROUNDS,   1, 0x0C00, 0x0000, _G.OmmApi.OMM_CAMERA_DIST_MODE_MEDIUM)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_BITDW,            1, 0x1000, 0x0000, OMM_CAMERA_DIST_MODE_HIGH)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_BITFS,            1, 0x1000, 0x0000, OMM_CAMERA_DIST_MODE_HIGH)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_BITS,             1, 0x1000, 0x0000, OMM_CAMERA_DIST_MODE_HIGH)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_WF,               1, 0x0C00, 0x0000, OMM_CAMERA_DIST_MODE_MEDIUM)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_CCM,              1, 0x0C00, 0x8000, OMM_CAMERA_DIST_MODE_MEDIUM)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_BBH,              1, 0x0C00, 0x0000, OMM_CAMERA_DIST_MODE_HIGH)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_SSL,              2, 0x0C00, 0x0000, OMM_CAMERA_DIST_MODE_MEDIUM)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_WDW,              1, 0x0C00, 0x2000, OMM_CAMERA_DIST_MODE_MEDIUM)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_TTM,              1, 0x0C00, 0x0000, OMM_CAMERA_DIST_MODE_HIGH)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_RR,               1, 0x0C00, 0xE000, OMM_CAMERA_DIST_MODE_HIGH)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_VCUTM,            1, 0x0C00, 0x0000, OMM_CAMERA_DIST_MODE_HIGH)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_CASTLE_COURTYARD, 1, 0x0C00, 0x8000, OMM_CAMERA_DIST_MODE_MEDIUM)
+_G.OmmApi.omm_register_camera_init_preset(LEVEL_CASTLE_GROUNDS,   1, 0x0C00, 0x0000, OMM_CAMERA_DIST_MODE_MEDIUM)
 
 -------------------------
 -- Camera no-col boxes --
 -------------------------
 
-_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_WDW,   1,  450, 1400,   100, 3600, -2350, -1100)
-_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_BITFS, 1, 2950, 4550, -1450, -600,  -350,   950)
-_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_BITFS, 1, 2500, 3200, -1250,  450, -1200,  1200)
+_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_SL,    1, 3650, 5060,  1024, 2048,  3730,  5320) -- SL - Ice sculpture
+_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_WDW,   1,  450, 1400,   100, 3600, -2350, -1100) -- WDW - Elevator
+_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_WDW,   1, 3420, 4580,     0, 3200, -3810, -2650) -- WDW - Big cage
+_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_BITFS, 1, 2950, 4550, -1450, -600,  -350,   950) -- BITFS - Pole cage
+_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_BITFS, 1, 2500, 3200, -1250,  450, -1200,  1200) -- BITFS - Elevator
+_G.OmmApi.omm_register_camera_no_collision_box(LEVEL_BITFS, 1, 6000, 7500, 2500,  5500, -650,    850) -- BITFS - Warp to Bowser 2
 
 ----------------
 -- Warp pipes --
@@ -65,7 +68,7 @@ local np0 = gNetworkPlayers[0]
 
 gGlobalSyncTable.sunken = true
 local prevLevel = np0.currLevelNum
-hook_event(HOOK_ON_LEVEL_INIT, function()
+omm_hook_event(HOOK_ON_LEVEL_INIT, function()
     if np0.currLevelNum ~= prevLevel then
         if prevLevel == LEVEL_JRB then
             for i = 0, MAX_PLAYERS - 1 do
@@ -85,7 +88,7 @@ end)
 --- Remove one bowling ball spawner
 --- Hide water bomb cannons
 --- Hide bob-omb buddies post King Bob-omb
-_G.OmmApi.omm_register_world_update(COURSE_BOB, _G.OmmApi.OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
+_G.OmmApi.omm_register_world_update(COURSE_BOB, OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
     omm_world_behavior_set_dormant(id_bhvTtmBowlingBallSpawner, true)
     omm_world_behavior_set_dormant(id_bhvWaterBombCannon, true)
     omm_world_behavior_set_dormant_params(id_bhvBobombBuddy, 0x00020000, true)
@@ -95,7 +98,7 @@ end)
 -- Whomp's Fortress
 --- Hide all objects related to the tower until Whomp King is defeated
 --- Hide the 6th star until the right wall is broken
-_G.OmmApi.omm_register_world_update(COURSE_WF, _G.OmmApi.OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
+_G.OmmApi.omm_register_world_update(COURSE_WF, OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
     local wkb = (obj_get_first_with_behavior_id(id_bhvWhompKingBoss) ~= nil)
     local bwr = (obj_get_first_with_behavior_id(id_bhvWfBreakableWallRight) ~= nil)
     omm_world_behavior_set_dormant(id_bhvKickableBoard, wkb)
@@ -116,7 +119,7 @@ end)
 --- Hide some specific parts of the ship, depending on its state
 --- Keep only the Unagi with a star
 --- Update the whirlpools
-_G.OmmApi.omm_register_world_update(COURSE_JRB, _G.OmmApi.OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
+_G.OmmApi.omm_register_world_update(COURSE_JRB, OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
     if np0.currAreaIndex ~= 1 then
         if gGlobalSyncTable.sunken then
             if get_environment_region(1) == -335 then
@@ -145,27 +148,27 @@ _G.OmmApi.omm_register_world_update(COURSE_JRB, _G.OmmApi.OMM_WORLD_UPDATE_NOT_C
     end
 end)
 
-_G.OmmApi.omm_register_world_update(COURSE_JRB, _G.OmmApi.OMM_WORLD_UPDATE_STARS_CLASSIC, function ()
+_G.OmmApi.omm_register_world_update(COURSE_JRB, OMM_WORLD_UPDATE_STARS_CLASSIC, function ()
     omm_world_behavior_set_dormant(id_bhvOmmWarpPipe, true)
 end)
 
 -- Big Boo's Haunt
 --- Hide the main room stairs
 --- Hide the regular Boos (replaced by Ghost Hunt Boos)
-_G.OmmApi.omm_register_world_update(COURSE_BBH, _G.OmmApi.OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
+_G.OmmApi.omm_register_world_update(COURSE_BBH, OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
     omm_world_behavior_set_dormant(id_bhvHiddenStaircaseStep, true)
     omm_world_behavior_set_dormant(id_bhvBoo, true)
 end)
 
 -- Shifting Sand Land
 --- Hide the late stars tweesters
-_G.OmmApi.omm_register_world_update(COURSE_SSL, _G.OmmApi.OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
+_G.OmmApi.omm_register_world_update(COURSE_SSL, OMM_WORLD_UPDATE_NOT_CLASSIC, function ()
     omm_world_behavior_set_dormant_params(id_bhvTweester, 0x00190000, true)
 end)
 
 -- Tiny-Huge Island
 --- Hide the warp pipe inside Wiggler's room until Wiggler is defeated
-_G.OmmApi.omm_register_world_update(COURSE_THI, _G.OmmApi.OMM_WORLD_UPDATE_ALWAYS, function ()
+_G.OmmApi.omm_register_world_update(COURSE_THI, OMM_WORLD_UPDATE_ALWAYS, function ()
     if np0.currAreaIndex == 3 then
         local wiggler = obj_get_first_with_behavior_id(id_bhvWigglerHead)
         omm_world_behavior_set_dormant(id_bhvOmmWarpPipe, (wiggler ~= nil and wiggler.oHealth > 1))

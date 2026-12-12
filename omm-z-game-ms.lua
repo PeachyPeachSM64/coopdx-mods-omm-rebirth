@@ -4,7 +4,7 @@ _G.OmmApi.omm_register_game("Super Mario 64 Moonshine", function () return is_mo
 -- Game data --
 ---------------
 
-_G.OmmApi.omm_register_game_data(-1, 0, LEVEL_PSS, true, false, 0, 250)
+_G.OmmApi.omm_register_game_data(-1, 0, LEVEL_PSS, true, false, 0, 250, nil)
 
 -----------------
 -- Level stars --
