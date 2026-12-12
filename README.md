@@ -24,7 +24,7 @@
     - Added improved first person camera mode
     - Added star radar
     - Added radar height indicator to know if Mario is below or above the target
-    - Reduced hud element sizes (todo: OMM v8 lets you choose the size of elements)
+    - Reduced hud element sizes
     - Added improved star spawn cutscenes, but with a bug fix for spawning under a low ceiling
     - Updated OMM Stars menu to include a global coin counter, and adjusted menu format
     - Added v8 camera no collision boxes for vanilla SM64
